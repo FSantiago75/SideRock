@@ -8,6 +8,7 @@ const availableExperiences = HOME_EXPERIENCES.filter(({ id }) => EXPERIENCE_AVAI
 const ROTATION_INTERVAL_MS = 4000
 const TOUCH_CATALOG_QUERY = '(hover: none), (pointer: coarse)'
 const NARROW_CATALOG_QUERY = `(max-width: ${VIEWPORT_MOBILE_MAX_PX}px)`
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 
 type UseCatalogExperienceRotationParams = {
   onChange: Dispatch<SetStateAction<HomeExperienceId | null>>
@@ -36,8 +37,10 @@ function shouldRotateCatalog(): boolean {
   }
 
   return (
-    window.matchMedia(TOUCH_CATALOG_QUERY).matches ||
-    window.matchMedia(NARROW_CATALOG_QUERY).matches
+    !window.matchMedia(REDUCED_MOTION_QUERY).matches && (
+      window.matchMedia(TOUCH_CATALOG_QUERY).matches ||
+      window.matchMedia(NARROW_CATALOG_QUERY).matches
+    )
   )
 }
 
@@ -64,6 +67,7 @@ export function useCatalogExperienceRotation({
   useEffect(() => {
     const touchQuery = window.matchMedia(TOUCH_CATALOG_QUERY)
     const narrowQuery = window.matchMedia(NARROW_CATALOG_QUERY)
+    const reducedMotionQuery = window.matchMedia(REDUCED_MOTION_QUERY)
 
     const syncRotationMode = () => {
       const shouldRotate = shouldRotateCatalog()
@@ -86,10 +90,12 @@ export function useCatalogExperienceRotation({
     syncRotationMode()
     touchQuery.addEventListener('change', syncRotationMode)
     narrowQuery.addEventListener('change', syncRotationMode)
+    reducedMotionQuery.addEventListener('change', syncRotationMode)
 
     return () => {
       touchQuery.removeEventListener('change', syncRotationMode)
       narrowQuery.removeEventListener('change', syncRotationMode)
+      reducedMotionQuery.removeEventListener('change', syncRotationMode)
     }
   }, [onChange])
 

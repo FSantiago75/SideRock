@@ -1,8 +1,10 @@
 .catalog {
   /* Fallback matches CATALOG_NEUTRAL_THEME; HomePage overrides via --catalog-accent */
   --catalog-accent: #a39b90;
-  --catalog-identity-duration: var(--catalog-motion-duration);
+  --catalog-motion-duration: 420ms;
+  --catalog-identity-duration: 700ms;
   --catalog-identity-ease: var(--catalog-motion-ease);
+  --catalog-enter-duration: 1050ms;
   position: relative;
   isolation: isolate;
   min-height: 100svh;
@@ -23,6 +25,7 @@
   z-index: -2;
   overflow: hidden;
   pointer-events: none;
+  animation: revealCard 1200ms ease-out backwards;
 }
 
 .texture {
@@ -45,11 +48,7 @@
   position: absolute;
   inset: 0;
   opacity: 0;
-  filter: blur(14px);
-  transform: scale(0.92);
-  transition:
-    opacity var(--catalog-motion-duration) var(--catalog-motion-ease),
-    transform var(--catalog-motion-duration) var(--catalog-motion-ease);
+  transition: opacity var(--catalog-identity-duration) var(--catalog-identity-ease);
 }
 
 .ambientLight[data-experience='neutral'] {
@@ -84,7 +83,6 @@
 
 .ambientLight[data-visible='true'] {
   opacity: 1;
-  transform: scale(1);
 }
 
 .intro {
@@ -106,7 +104,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  animation: revealMeta 620ms 40ms both var(--catalog-motion-ease);
+  animation: revealMeta var(--catalog-enter-duration) 60ms backwards var(--catalog-motion-ease);
 }
 
 .eyebrow {
@@ -126,6 +124,7 @@
 
 .experienceCount > span:first-child {
   color: var(--catalog-accent);
+  transition: color var(--catalog-motion-duration) var(--catalog-motion-ease);
 }
 
 .titleRow {
@@ -146,17 +145,19 @@
   line-height: 0.88;
   letter-spacing: -0.055em;
   text-transform: uppercase;
-  animation: revealTitle 760ms 90ms both cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .titleLine {
   display: block;
   white-space: nowrap;
+  animation: revealTitle var(--catalog-enter-duration) 160ms backwards var(--catalog-motion-ease);
 }
 
 .titleQuestion {
   color: var(--catalog-accent);
   font-style: italic;
+  animation-delay: 260ms;
+  transition: color var(--catalog-motion-duration) var(--catalog-motion-ease);
 }
 
 .titleWord {
@@ -171,7 +172,7 @@
   color: rgba(244, 240, 233, 0.64);
   font-size: clamp(0.88rem, 1.1vw, 1.02rem);
   line-height: 1.65;
-  animation: revealLead 700ms 180ms both var(--catalog-motion-ease);
+  animation: revealLead var(--catalog-enter-duration) 320ms backwards var(--catalog-motion-ease);
 }
 
 .experienceList {
@@ -181,6 +182,7 @@
   margin-inline: auto;
   gap: var(--experience-list-gap);
   touch-action: pan-y;
+  animation: revealLead var(--catalog-enter-duration) 200ms backwards var(--catalog-motion-ease);
 }
 
 .experienceCard {
@@ -205,25 +207,22 @@
     #090909;
   box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.28);
   opacity: 1;
-  animation: revealCard 780ms var(--card-reveal-delay, 180ms) backwards cubic-bezier(0.16, 1, 0.3, 1);
+  animation: revealCard var(--catalog-enter-duration) var(--card-reveal-delay, 240ms) backwards var(--catalog-motion-ease);
   transition:
-    flex var(--catalog-motion-duration) var(--catalog-motion-ease),
     border-color var(--catalog-motion-duration) var(--catalog-motion-ease),
-    transform var(--catalog-motion-duration) var(--catalog-motion-ease),
-    box-shadow var(--catalog-motion-duration) var(--catalog-motion-ease),
-    opacity var(--catalog-motion-duration) var(--catalog-motion-ease);
+    transform var(--catalog-motion-duration) var(--catalog-motion-ease);
 }
 
 .experienceCard:nth-child(1) {
-  --card-reveal-delay: 180ms;
+  --card-reveal-delay: 240ms;
 }
 
 .experienceCard:nth-child(2) {
-  --card-reveal-delay: 275ms;
+  --card-reveal-delay: 330ms;
 }
 
 .experienceCard:nth-child(3) {
-  --card-reveal-delay: 370ms;
+  --card-reveal-delay: 420ms;
 }
 
 .experienceCard:nth-child(4) {
@@ -262,9 +261,6 @@
 
 .experienceCard[data-active='true'] {
   border-color: color-mix(in srgb, var(--card-accent) 68%, transparent);
-  box-shadow:
-    0 1.8rem 4rem rgba(0, 0, 0, 0.44),
-    0 0 2rem color-mix(in srgb, var(--card-accent) 13%, transparent);
 }
 
 .experienceCard:focus-visible {
@@ -288,7 +284,6 @@
   aspect-ratio: 1;
   border-radius: 50%;
   background: radial-gradient(circle, color-mix(in srgb, var(--card-accent) 24%, transparent), transparent 66%);
-  filter: blur(18px);
   opacity: 0.45;
   transform: translateX(-50%);
   transition: opacity var(--catalog-motion-duration) var(--catalog-motion-ease);
@@ -323,33 +318,18 @@
     inset 0 0 2.5rem rgba(0, 0, 0, 0.8),
     0 0 0 0.45rem rgba(0, 0, 0, 0.38),
     0 0 0 0.52rem color-mix(in srgb, var(--card-accent) 10%, transparent);
-  filter:
-    saturate(0.72)
-    contrast(1.08)
-    drop-shadow(0 1.3rem 1.8rem rgba(0, 0, 0, 0.72));
   opacity: 0.74;
   transform: scale(0.94);
   transition:
     opacity var(--catalog-motion-duration) var(--catalog-motion-ease),
-    filter var(--catalog-motion-duration) var(--catalog-motion-ease),
     transform var(--catalog-motion-duration) var(--catalog-motion-ease),
-    border-color var(--catalog-motion-duration) var(--catalog-motion-ease),
-    box-shadow var(--catalog-motion-duration) var(--catalog-motion-ease);
+    border-color var(--catalog-motion-duration) var(--catalog-motion-ease);
 }
 
 .experienceCard[data-active='true'] .cardVisual img {
   opacity: 1;
-  filter:
-    saturate(1)
-    contrast(1.04)
-    drop-shadow(0 1.6rem 2rem rgba(0, 0, 0, 0.76));
   transform: scale(1.02);
   border-color: color-mix(in srgb, var(--card-accent) 72%, transparent);
-  box-shadow:
-    inset 0 0 2rem rgba(0, 0, 0, 0.55),
-    0 0 0 0.45rem rgba(0, 0, 0, 0.3),
-    0 0 0 0.52rem color-mix(in srgb, var(--card-accent) 24%, transparent),
-    0 0 2.5rem color-mix(in srgb, var(--card-accent) 18%, transparent);
 }
 
 .orbit {
@@ -491,7 +471,7 @@
   width: min(100%, 94rem);
   min-width: 0;
   margin: 1.2rem auto 0;
-  animation: revealMeta 620ms 520ms both var(--catalog-motion-ease);
+  animation: revealMeta var(--catalog-enter-duration) 520ms backwards var(--catalog-motion-ease);
 }
 
 .catalogFooter p {
@@ -530,7 +510,7 @@
 @keyframes revealMeta {
   from {
     opacity: 0;
-    transform: translateY(-0.65rem);
+    transform: translateY(0.65rem);
   }
 
   to {
@@ -543,37 +523,33 @@
   from {
     opacity: 0;
     transform: translateY(1.4rem);
-    clip-path: inset(0 0 100% 0);
   }
 
   to {
     opacity: 1;
     transform: translateY(0);
-    clip-path: inset(0 0 0 0);
   }
 }
 
 @keyframes revealLead {
   from {
     opacity: 0;
-    transform: translateX(1rem);
+    transform: translateY(1rem);
   }
 
   to {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateY(0);
   }
 }
 
 @keyframes revealCard {
   from {
     opacity: 0;
-    transform: translateY(1.8rem) scale(0.985);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
   }
 }
 
@@ -723,13 +699,8 @@
 }
 
 @media (hover: hover) and (pointer: fine) and (min-width: 981px) {
-  .catalog {
-    transition: --catalog-accent var(--catalog-identity-duration) var(--catalog-identity-ease);
-  }
-
   .experienceCard[data-active='true'] {
-    flex-grow: 1.18;
-    transform: translateY(-0.45rem);
+    transform: translateY(-0.25rem);
   }
 }
 
@@ -737,17 +708,6 @@
   .catalog {
     --catalog-identity-duration: 900ms;
     --catalog-identity-ease: cubic-bezier(0.4, 0, 0.2, 1);
-    transition: --catalog-accent var(--catalog-identity-duration) var(--catalog-identity-ease);
-  }
-
-  .introMeta,
-  .title,
-  .lead,
-  .experienceCard,
-  .catalogFooter {
-    animation: none;
-    opacity: 1;
-    transform: none;
   }
 
   .texture {
@@ -831,14 +791,23 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .backdrop,
   .introMeta,
   .title,
+  .titleLine,
   .lead,
+  .experienceList,
   .experienceCard,
   .catalogFooter {
     animation: none;
     opacity: 1;
     transform: none;
+  }
+
+  .catalog *,
+  .catalog *::before,
+  .catalog *::after {
+    transition: none;
   }
 }
 .experienceCard.unavailableCard {
